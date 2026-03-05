@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TutorProfile {
+  id         String    @id @default(uuid())
+  bio        String?   @db.Text
+  subject    String    @db.VarChar(255)
+  price      Int
+  experience Int
+  categoryId String
+  category   Category  @relation(fields: [categoryId], references: [id])
+  createdAt  DateTime  @default(now())
+  reviews    Review[]
+  bookings   Booking[]
+}
+
+model Booking {
+  id        String        @id @default(uuid())
+  studentId String
+  tutorId   String
+  tutor     TutorProfile  @relation(fields: [tutorId], references: [id])
+  date      DateTime
+  status    BookingStatus @default(CONFIRMED)
+  createdAt DateTime      @default(now())
+}
+
+model Category {
+  id     String         @id @default(uuid())
+  name   String         @unique
+  tutors TutorProfile[]
+}
+
+model Review {
+  id        String       @id @default(uuid())
+  rating    Int
+  comment   String?
+  userId    String
+  tutorId   String
+  tutor     TutorProfile @relation(fields: [tutorId], references: [id])
+  createdAt DateTime     @default(now())
+
+  @@index([userId])
+  @@index([tutorId])
+}
+
+enum BookingStatus {
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum Role {
+  STUDENT
+  TUTOR
+  ADMIN
+}
