@@ -3,7 +3,7 @@ import { bookingController } from './booking.controller';
 
 const router = express.Router();
 
-router.post('/', 
+router.post('/api/bookings', 
     bookingController.createBooking
 );
 
