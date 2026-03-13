@@ -3,7 +3,7 @@ import { reviewController } from './review.controller';
 
 const router = express.Router();
 
-router.post('/api/reviews',
+router.post('/',
     reviewController.createReview
 )
 
