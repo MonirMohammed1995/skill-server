@@ -1,12 +1,20 @@
-import { Review } from "../../../generated/prisma/client";
+import { Review } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 
-const createReview = async(data: Omit<Review, 'id'|"createdAt">)=>{
-    const result = await prisma.review.create({
-        data
-    });
-    return result;
-}
+// id, createdAt, userId bad diye baki data neya hocche
+const createReview = async (
+  data: Omit<Review, "id" | "createdAt" | "userId">,
+  userId: string
+) => {
+  const result = await prisma.review.create({
+    data: {
+      ...data,
+      userId: userId, // Reviewer-er ID ekhane set kora holo
+    },
+  });
+  return result;
+};
+
 export const reviewService = {
-    createReview
-}
+  createReview,
+};
